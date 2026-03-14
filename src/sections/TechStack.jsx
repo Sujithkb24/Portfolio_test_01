@@ -16,18 +16,18 @@ export default function TechStack() {
       title="Tools I trust for fast, smooth UI"
       kicker="Lean setup, predictable structure, and animations integrated into the layout—without turning the site into a demo."
     >
-      <div className="cards">
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3" data-animate>
         {STACK.map((row) => (
-          <div key={row.k} className="card" data-animate>
-            <div className="card__k">{row.k}</div>
-            <div className="chips">
+          <article key={row.k} className="rounded-2xl border border-white/10 bg-white/5 p-5 shadow-glow backdrop-blur-sm">
+            <h3 className="text-lg font-semibold text-white">{row.k}</h3>
+            <div className="mt-3 flex flex-wrap gap-2">
               {row.v.map((t) => (
-                <span key={t} className="chip">
+                <span key={t} className="rounded-full border border-white/15 bg-white/10 px-3 py-1 text-sm text-slate-200">
                   {t}
                 </span>
               ))}
             </div>
-          </div>
+          </article>
         ))}
       </div>
     </Section>

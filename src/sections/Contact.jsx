@@ -7,45 +7,47 @@ export default function Contact() {
   useSectionAnimations(ref)
 
   return (
-    <section id="contact" ref={ref} className="section" data-section>
-      <div className="container">
-        <div className="section__head">
-          <div className="eyebrow" data-animate>
+    <section id="contact" ref={ref} className="py-16 sm:py-20 md:py-24" data-section>
+      <div className="mx-auto w-full max-w-[1120px] px-4 sm:px-6">
+        <div className="mb-8">
+          <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-red-300/90" data-animate>
             Contact
           </div>
-          <h2 className="h2" data-animate>
+          <h2 className="text-3xl font-bold text-white sm:text-4xl" data-animate>
             Let’s build something sleek
           </h2>
-          <p className="muted section__kicker" data-animate>
+          <p className="mt-3 max-w-2xl text-slate-300" data-animate>
             This form is UI-only by default. Hook it up to your email provider or backend when you’re ready.
           </p>
         </div>
 
-        <div className="grid2">
-          <div className="panel" data-animate>
-            <h3 className="h3">Direct</h3>
-            <div className="contactRow">
-              <div className="muted">Email</div>
-              <a className="link" href="mailto:you@example.com">
-                you@example.com
-              </a>
-            </div>
-            <div className="contactRow">
-              <div className="muted">GitHub</div>
-              <a className="link" href="#" target="_blank" rel="noreferrer">
-                github.com/your-handle
-              </a>
-            </div>
-            <div className="contactRow">
-              <div className="muted">LinkedIn</div>
-              <a className="link" href="#" target="_blank" rel="noreferrer">
-                linkedin.com/in/your-handle
-              </a>
+        <div className="grid gap-4 md:grid-cols-2" data-animate>
+          <div className="rounded-2xl border border-white/10 bg-white/5 p-6 shadow-glow backdrop-blur-sm">
+            <h3 className="mb-4 text-xl font-semibold text-white">Direct</h3>
+            <div className="space-y-3 text-sm text-slate-300">
+              <div className="flex justify-between">
+                <span>Email</span>
+                <a className="text-red-300 hover:text-white" href="mailto:you@example.com">
+                  you@example.com
+                </a>
+              </div>
+              <div className="flex justify-between">
+                <span>GitHub</span>
+                <a className="text-red-300 hover:text-white" href="#" target="_blank" rel="noreferrer">
+                  github.com/your-handle
+                </a>
+              </div>
+              <div className="flex justify-between">
+                <span>LinkedIn</span>
+                <a className="text-red-300 hover:text-white" href="#" target="_blank" rel="noreferrer">
+                  linkedin.com/in/your-handle
+                </a>
+              </div>
             </div>
           </div>
 
           <form
-            className="panel panel--accent"
+            className="rounded-2xl border border-red-500/40 bg-gradient-to-b from-red-500/10 to-slate-900/75 p-6 shadow-glow backdrop-blur-sm"
             data-animate
             onSubmit={(e) => {
               e.preventDefault()
@@ -53,16 +55,22 @@ export default function Contact() {
               window.setTimeout(() => setStatus('idle'), 1600)
             }}
           >
-            <h3 className="h3">Message</h3>
-            <div className="form">
-              <label className="field">
-                <span className="field__label">Name</span>
-                <input className="input" name="name" autoComplete="name" placeholder="Your name" required />
-              </label>
-              <label className="field">
-                <span className="field__label">Email</span>
+            <h3 className="mb-4 text-xl font-semibold text-white">Message</h3>
+            <div className="grid gap-4">
+              <label className="grid gap-1 text-sm text-slate-200">
+                <span>Name</span>
                 <input
-                  className="input"
+                  className="rounded-lg border border-white/20 bg-slate-950/50 p-2.5 text-white placeholder:text-slate-500 focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-500/30"
+                  name="name"
+                  autoComplete="name"
+                  placeholder="Your name"
+                  required
+                />
+              </label>
+              <label className="grid gap-1 text-sm text-slate-200">
+                <span>Email</span>
+                <input
+                  className="rounded-lg border border-white/20 bg-slate-950/50 p-2.5 text-white placeholder:text-slate-500 focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-500/30"
                   type="email"
                   name="email"
                   autoComplete="email"
@@ -70,14 +78,22 @@ export default function Contact() {
                   required
                 />
               </label>
-              <label className="field">
-                <span className="field__label">Message</span>
-                <textarea className="input input--area" name="message" placeholder="What are we building?" required />
+              <label className="grid gap-1 text-sm text-slate-200">
+                <span>Message</span>
+                <textarea
+                  className="min-h-[130px] resize-y rounded-lg border border-white/20 bg-slate-950/50 p-2.5 text-white placeholder:text-slate-500 focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-500/30"
+                  name="message"
+                  placeholder="What are we building?"
+                  required
+                />
               </label>
-              <button className="btn" type="submit">
+              <button
+                className="rounded-xl border border-red-500/60 bg-red-500 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-red-400"
+                type="submit"
+              >
                 {status === 'sent' ? 'Sent' : 'Send message'}
               </button>
-              <p className="muted small">Tip: update `src/sections/Contact.jsx` with your real links.</p>
+              <p className="text-sm text-slate-300">Tip: update `src/sections/Contact.jsx` with your real links.</p>
             </div>
           </form>
         </div>

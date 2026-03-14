@@ -83,7 +83,7 @@ function App() {
   }, [])
 
   return (
-    <div className="app">
+    <div className="app text-slate-100">
       <Suspense fallback={null}>
         <MetalScene />
       </Suspense>

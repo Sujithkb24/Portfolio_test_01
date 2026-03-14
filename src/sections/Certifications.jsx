@@ -14,14 +14,14 @@ export default function Certifications() {
       title="Learning & proof"
       kicker="Replace these with your real certificates (name, provider, and year)."
     >
-      <div className="table" role="list">
+      <div className="space-y-3" role="list">
         {CERTS.map((c) => (
-          <div key={c.name} className="table__row" role="listitem" data-animate>
-            <div className="table__main">
-              <div className="table__title">{c.name}</div>
-              <div className="muted">{c.org}</div>
+          <div key={c.name} className="flex items-center justify-between rounded-xl border border-white/10 bg-white/5 p-4 shadow-sm" role="listitem" data-animate>
+            <div>
+              <div className="text-base font-semibold text-white">{c.name}</div>
+              <p className="text-sm text-slate-300">{c.org}</p>
             </div>
-            <div className="table__side">{c.year}</div>
+            <span className="text-sm font-semibold text-slate-200">{c.year}</span>
           </div>
         ))}
       </div>

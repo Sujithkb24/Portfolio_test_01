@@ -23,12 +23,12 @@ export default function Achievements() {
       title="Highlights"
       kicker="Small wins that compound into a better product experience."
     >
-      <div className="cards cards--3">
+      <div className="grid gap-4 md:grid-cols-3" data-animate>
         {ITEMS.map((i) => (
-          <div key={i.title} className="card card--shine" data-animate>
-            <div className="card__k">{i.title}</div>
-            <p className="muted">{i.desc}</p>
-          </div>
+          <article key={i.title} className="rounded-2xl border border-white/10 bg-slate-900/60 p-5 shadow-glow backdrop-blur-sm">
+            <h3 className="text-lg font-bold text-white">{i.title}</h3>
+            <p className="mt-2 text-slate-300">{i.desc}</p>
+          </article>
         ))}
       </div>
     </Section>

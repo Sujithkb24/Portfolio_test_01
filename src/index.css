@@ -37,20 +37,6 @@ a {
   min-height: 100vh;
 }
 
-.bg3d {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: auto;
-  opacity: 0.72;
-  mix-blend-mode: screen;
-  filter: saturate(1.05) contrast(1.03);
-}
-
-.bg3d canvas {
-  touch-action: pan-y;
-}
-
 .page {
   position: relative;
   z-index: 1;

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState, useRef } from 'react'
 import { gsap } from 'gsap'
 import {
   Home,
@@ -24,8 +24,37 @@ const LINKS = [
 
 export default function NavBar({ active, onNav }) {
   const [open, setOpen] = useState(false)
-
+  const [openModal, setOpenModal] = useState(false);
   const items = useMemo(() => LINKS, [])
+  const modalRef = useRef(null);
+
+  const openImage = () => {
+    setOpenModal(true);
+
+    setTimeout(() => {
+      gsap.fromTo(
+        modalRef.current,
+        { scale: 0.4 },
+        {
+          scale: 1,
+          duration: 1.8,
+          ease: "elastic.out(1, 0.8)",
+          
+        }
+      );
+    }, 10);
+  };
+
+  const closeImage = () => {
+    gsap.to(modalRef.current, {
+      scale: 0.4,
+      duration: 0.6,
+      ease: "power2.in",
+      onComplete: () => setOpenModal(false),
+    });
+  };
+
+
 
   useEffect(() => {
     const onKey = (e) => {
@@ -58,20 +87,21 @@ export default function NavBar({ active, onNav }) {
   }
 
   return (
-    <header className="sticky top-0 z-50 backdrop-blur-xl bg-slate-950/70 border-b border-white/10">
+    <>
+    <header className="sticky top-0 z-50 backdrop-blur-xl bg-black border-b border-white/10">
       <div className="mx-auto flex h-18 max-w-[1120px] items-center justify-between gap-4 px-4 md:px-6">
-        <button
-          className="inline-flex items-center gap-3 text-white font-semibold tracking-tight"
-          onClick={() => onNav?.('hero')}
-          aria-label="Go to top"
-        >
-          <img
-            src="/profile-icon.png"
-            alt="Profile"
-            className="h-10 w-10 rounded-full border border-white/30 object-cover"
-          />
-          <span className="text-base md:text-lg">Your Name</span>
-        </button>
+          <button
+            className="inline-flex items-center gap-3 text-white font-semibold tracking-tight"
+            onClick={openImage}
+          >
+            <img
+              src="/Sujith.jpg"
+              alt="Profile"
+              className="h-10 w-10 rounded-full border border-white/30 object-cover"
+            />
+            <span className="text-base md:text-lg">Sujith Kumar</span>
+          </button>
+
 
         <nav className="hidden items-center gap-2 md:flex" aria-label="Primary">
           {items.map((item) => {
@@ -123,7 +153,7 @@ export default function NavBar({ active, onNav }) {
         </div>
       </div>
 
-      <div className={`${open ? 'grid max-h-80' : 'max-h-0'} overflow-hidden border-t border-white/10 bg-slate-950/75 transition-all duration-300 md:hidden`}>
+      <div className={`${open ? 'grid max-h-100' : 'max-h-0'} overflow-hidden border-t border-white/10 bg-slate-950/75 transition-all duration-300 md:hidden`}>
         <div className="grid gap-2 p-4">
           {items.map((item) => {
             const isActive = active === item.id
@@ -151,6 +181,36 @@ export default function NavBar({ active, onNav }) {
         </div>
       </div>
     </header>
+    {openModal && (
+        <div
+          className="fixed inset-0 z-[999] flex items-center justify-center bg-black/80 backdrop-blur-md"
+          onClick={closeImage}
+        >
+          <div
+            ref={modalRef}
+            className="relative"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Circular Frame */}
+            <div className="w-[320px] h-[320px] md:w-[380px] md:h-[380px] rounded-full overflow-hidden border-4 border-red-400 shadow-2xl">
+              <img
+                src="/Sujith.jpg"
+                alt="Profile Large"
+                className="w-full h-full object-cover"
+              />
+            </div>
+
+            {/* Close Button */}
+            <button
+              onClick={closeImage}
+              className="absolute -top-3 -right-3 w-9 h-9 rounded-full bg-red-950/30 text-red-500 font-bold flex items-center justify-center shadow-lg"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+      )}
+      </>
   )
 }
 

@@ -1,8 +1,9 @@
-import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
 import NavBar from './components/nav/NavBar.jsx'
+import LiquidEther from './components/ui/LiquidEther.jsx';
 import Hero from './sections/Hero.jsx'
 import About from './sections/About.jsx'
 import TechStack from './sections/TechStack.jsx'
@@ -12,8 +13,6 @@ import Achievements from './sections/Achievements.jsx'
 import Certifications from './sections/Certifications.jsx'
 import Contact from './sections/Contact.jsx'
 import Footer from './sections/Footer.jsx'
-
-const MetalScene = lazy(() => import('./components/three/MetalScene.jsx'))
 
 function App() {
   const [activeSection, setActiveSection] = useState('hero')
@@ -83,10 +82,37 @@ function App() {
   }, [])
 
   return (
-    <div className="app text-slate-100">
-      <Suspense fallback={null}>
-        <MetalScene />
-      </Suspense>
+    <div className="app text-slate-100 relative">
+      <LiquidEther
+      className="w-full h-full"
+        style={{
+          position: 'fixed',
+          inset: 0,
+          zIndex: -10,
+          pointerEvents: 'none',
+          opacity: 0.72,
+          mixBlendMode: 'screen',
+          filter: 'saturate(1.05) contrast(1.03)'
+        }}
+    colors={[ '#191821', '#833a48', '#d03e3e' ]}
+    mouseForce={20}
+    cursorSize={190}
+    isViscous
+    viscous={30}
+    iterationsViscous={32}
+    iterationsPoisson={32}
+    resolution={0.5}
+    isBounce={false}
+    autoDemo
+    autoSpeed={0.5}
+    autoIntensity={2.2}
+    takeoverDuration={0.25}
+    autoResumeDelay={3000}
+    autoRampDuration={0.6}
+    color0="#0e0e11"
+    color1="#d02525"
+    color2="#f03838"
+/>
       <NavBar active={activeSection} onNav={api.scrollTo} />
 
       <main ref={scrollerRef} className="page">
